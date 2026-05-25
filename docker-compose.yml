@@ -1,0 +1,10 @@
+services:
+  questdb:
+    image: questdb/questdb:9.3.5
+    container_name: flyway-multi-apps-questdb
+    ports:
+      - "9000:9000"   # HTTP / web console
+      - "8812:8812"   # Postgres wire protocol (used by Flyway via the pgjdbc driver)
+    environment:
+      QDB_PG_USER: admin
+      QDB_PG_PASSWORD: quest
